@@ -270,6 +270,7 @@ input, select, textarea { font-family: inherit; }
 
 .buscar-form input {
   flex: 1;
+  min-width: 0;
   border: 1px solid var(--linea-borde);
   border-radius: var(--radio-s);
   padding: 11px 14px;
@@ -436,7 +437,9 @@ input, select, textarea { font-family: inherit; }
 
 @media (max-width: 860px) {
   .inicio-top { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .inicio-hero-cuerpo { grid-template-columns: 1fr; gap: 34px; padding-top: 36px; }
+  .inicio-hero-cuerpo { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-top: 36px; }
+  .inicio-hero-cuerpo > * { min-width: 0; }
+  .etiqueta-ruta.entregado { left: auto; right: 0; transform: translate(0, -150%); }
   .inicio-tarjetas { grid-template-columns: 1fr; }
   .inicio-pie { flex-direction: column; align-items: flex-start; }
 }
@@ -820,7 +823,9 @@ input, select, textarea { font-family: inherit; }
   .marca { margin-bottom: 24px; }
   .titular { max-width: none; }
 
-  .side-layout { grid-template-columns: 1fr; }
+  .side-layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar, .side-contenido { min-width: 0; }
+  .side-contenido .grid > * { min-width: 0; }
   .sidebar { position: static; height: auto; flex-direction: column; gap: 16px; padding: 16px; }
   .side-nav { flex-direction: row; overflow-x: auto; }
   .side-link { white-space: nowrap; }
